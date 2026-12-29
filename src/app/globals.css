@@ -109,6 +109,7 @@ h3 {
 }
 
 .masthead nav a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--muted);
   padding-block: 0.2rem;
@@ -118,6 +119,27 @@ h3 {
 .masthead nav a:hover {
   color: var(--ink);
   border-bottom-color: var(--accent);
+}
+
+/* 狭い画面では案内を次の行へ送る。1 項目は折らず、指で押せる高さを取る(T-64) */
+@media (max-width: 40rem) {
+  .masthead .wrap {
+    padding-block: 1.1rem 0.4rem;
+  }
+
+  .masthead nav {
+    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
+    gap: 0 1.25rem;
+  }
+
+  .masthead nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0;
+  }
 }
 
 /* ---------------------------------------------------------------- 稜線の図 */

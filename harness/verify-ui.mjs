@@ -164,10 +164,35 @@ if (consoleErrors.length > 0) {
   fail("/shop/", `コンソールにエラーが出ている: ${consoleErrors.slice(0, 2).join(" / ")}`);
 }
 
+// ---- 上の案内が、どの幅でも 1 項目 1 行で読めて、指で押せる高さがあるか(T-64)
+// 列が潰れて 1 字ずつ縦に折れても、要素の有無を見る検査は緑のまま通る
+let navSeen = 0;
+for (const width of [320, 360, 390, 600, 640, 641, 768, 1280]) {
+  const narrow = await browser.newPage({ viewport: { width, height: 800 } });
+  await narrow.goto(`${base}/`);
+  const nav = await narrow.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - innerWidth,
+    items: [...document.querySelectorAll(".masthead nav a")].map((a) => {
+      const range = document.createRange();
+      range.selectNodeContents(a);
+      const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      return { label: a.textContent, lines, height: a.getBoundingClientRect().height };
+    }),
+  }));
+  navSeen += nav.items.length;
+  if (nav.items.length === 0) fail("/", `幅 ${width}: 上の案内が無い`);
+  if (nav.overflow > 0) fail("/", `幅 ${width}: 横に ${nav.overflow}px はみ出す`);
+  for (const item of nav.items) {
+    if (item.lines !== 1) fail("/", `幅 ${width}: 案内の「${item.label}」が ${item.lines} 行に折れる`);
+    if (width <= 640 && item.height < 44) fail("/", `幅 ${width}: 案内の「${item.label}」の高さが ${item.height}px`);
+  }
+  await narrow.close();
+}
+
 await browser.close();
 server.close();
 
-console.log(`分類 ${Object.keys(categories).length} 種 / 品 ${totalShown} 件 / ボタン ${buttonCount} 個を操作して検査`);
+console.log(`分類 ${Object.keys(categories).length} 種 / 品 ${totalShown} 件 / ボタン ${buttonCount} 個を操作して検査 / 案内 ${navSeen} 項目の折れと高さを検査`);
 for (const [key, count] of Object.entries(categories)) console.log(`  ${key}: ${count} 件`);
 
 if (problems.length > 0) {
