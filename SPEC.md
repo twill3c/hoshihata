@@ -518,6 +518,7 @@ L5 では日次デプロイ上限（`api-deployments-free-per-day`・100/日・�
 壊れていたのは「配信されるときに付くヘッダ」で、ビルド生成物のどこにも書かれていない。
 当時は `vercel.json` で `Content-Type: image/png` を付けて解消した。
 Cloudflare では `public/_headers` が同じ役を持つ（T-61 が経路の過不足を照合する）。
+旧公開先からの転送では OG 画像にも末尾スラッシュが付くので、`public/_redirects` で戻す（T-63）。
 
 `harness/verify-live.mjs`（`npm run verify:live`）が本番に対して見るもの:
 

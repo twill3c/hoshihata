@@ -68,3 +68,15 @@ describe("T-62 旧公開先(Vercel)の転送", () => {
     ]);
   });
 });
+
+describe("T-63 末尾スラッシュ付きの OG 画像", () => {
+  // Vercel は転送の前に末尾スラッシュを付ける。Cloudflare には無い経路なので、戻さないと 404 になる
+  it("OG 画像を持つ全経路を、スラッシュ無しへ戻す", () => {
+    const rules = readFileSync(join(ROOT, "public", "_redirects"), "utf-8")
+      .split(/\r?\n/)
+      .filter((line) => line !== "" && !line.startsWith("#"));
+    expect(rules.sort()).toEqual(
+      STATIC_ROUTES.map((r) => `${r}opengraph-image/ ${r}opengraph-image 301`).sort(),
+    );
+  });
+});

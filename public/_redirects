@@ -1,0 +1,8 @@
+# Vercel からの転送は OG 画像にも末尾スラッシュを付けるので、画像の経路へ戻す(T-63 が照合する)
+/opengraph-image/ /opengraph-image 301
+/shop/opengraph-image/ /shop/opengraph-image 301
+/restaurant/opengraph-image/ /restaurant/opengraph-image 301
+/panorama/opengraph-image/ /panorama/opengraph-image 301
+/rv/opengraph-image/ /rv/opengraph-image 301
+/access/opengraph-image/ /access/opengraph-image 301
+/news/opengraph-image/ /news/opengraph-image 301
