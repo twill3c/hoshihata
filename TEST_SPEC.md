@@ -184,6 +184,7 @@
 | ID | 対象 | 期待値 | 期待値の出所 |
 |---|---|---|---|
 | T-60 | 配信先の設定 | `wrangler.jsonc` の独自ドメインと `SITE.origin` のホスト名が一致／`out/` だけを配りプログラムを持たない／無い経路は 404 ページ | SPEC §9.5・N-04 |
+| T-62 | 旧公開先の転送 | `vercel.json` が全経路を、経路を保って `SITE.origin` へ恒久転送する | SPEC §9.5 |
 | T-61 | OG 画像の `Content-Type` | `public/_headers` の経路が `STATIC_ROUTES` と過不足なく一致し、すべて `image/png` | SPEC §9.6。経路はデータから導出 |
 
 `verify:live` には、無い経路が 404 で返ることの確認を足した。

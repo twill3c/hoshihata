@@ -146,7 +146,7 @@ L9 完了（Vercel から Cloudflare への移植）。
 ## 公開
 
 - **本番: <https://hoshihata.8peaksstudio.com>**（Cloudflare Workers Static Assets）
-- 移植前の公開先: <https://hoshihata.vercel.app>（2026-12-29 に移植）
+- 移植前の公開先: <https://hoshihata.vercel.app>（2026-12-29 に移植。現在の本番へ転送）
 - ソース: <https://github.com/twill3c/hoshihata>
 - 歩き方 / 設計図: フッタから開けます
 

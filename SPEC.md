@@ -493,7 +493,7 @@ N-03 / N-04 が禁じたいのは**外部から取得される資産**（画像�
 ### 9.5 公開（完了）
 
 1. GitHub — `twill3c/hoshihata`
-2. Vercel — <https://hoshihata.vercel.app>（2026-08-28。4 へ移植）
+2. Vercel — <https://hoshihata.vercel.app>（2026-08-28。4 へ移植し、`vercel.json` で全経路を恒久転送する）
 3. app-menu — 掲載済み（64 件目・ブランドサイトの節）
 4. **Cloudflare Workers Static Assets — <https://hoshihata.8peaksstudio.com>（2026-12-29・L9。現在の本番）**
 
@@ -516,7 +516,7 @@ L5 では日次デプロイ上限（`api-deployments-free-per-day`・100/日・�
 
 出荷 HTML 検査は PNG のシグネチャまで見ており、**正しく通っていた**。
 壊れていたのは「配信されるときに付くヘッダ」で、ビルド生成物のどこにも書かれていない。
-`vercel.json` で `Content-Type: image/png` を付けて解消した。
+当時は `vercel.json` で `Content-Type: image/png` を付けて解消した。
 Cloudflare では `public/_headers` が同じ役を持つ（T-61 が経路の過不足を照合する）。
 
 `harness/verify-live.mjs`（`npm run verify:live`）が本番に対して見るもの:

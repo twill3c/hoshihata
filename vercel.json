@@ -1,13 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "headers": [
+  "redirects": [
     {
-      "source": "/(.*)opengraph-image",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
-    },
-    {
-      "source": "/(.*)opengraph-image/",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
+      "source": "/(.*)",
+      "destination": "https://hoshihata.8peaksstudio.com/$1",
+      "permanent": true
     }
   ],
   "cleanUrls": false,

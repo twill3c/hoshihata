@@ -59,3 +59,12 @@ describe("T-61 OG 画像の Content-Type", () => {
     expect(rules.get("/b")).not.toContain("Content-Type: image/png");
   });
 });
+
+describe("T-62 旧公開先(Vercel)の転送", () => {
+  it("全経路を、経路を保ったまま SITE.origin へ恒久転送する", () => {
+    const vercel = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf-8"));
+    expect(vercel.redirects).toEqual([
+      { source: "/(.*)", destination: `${SITE.origin}/$1`, permanent: true },
+    ]);
+  });
+});
