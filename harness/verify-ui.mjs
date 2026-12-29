@@ -189,10 +189,47 @@ for (const width of [320, 360, 390, 600, 640, 641, 768, 1280]) {
   await narrow.close();
 }
 
+// ---- 稜線の図が、どの幅でも 1 枚だけ出て、字が読める大きさで、切れも重なりもしないか(T-65)
+// 1 枚を縮めるだけの図は、DOM を見る検査を緑のまま通って、字だけが読めなくなる
+let labelSeen = 0;
+for (const width of [320, 360, 390, 480, 481, 600, 896, 960, 961, 1280]) {
+  const view = await browser.newPage({ viewport: { width, height: 800 } });
+  await view.goto(`${base}/`);
+  const figure = await view.evaluate(() => {
+    const shown = [...document.querySelectorAll(".hh-panorama")].filter((s) => s.getBoundingClientRect().width > 0);
+    const svg = shown[0];
+    if (!svg) return { shown: 0, texts: [], frame: null, doubled: 0 };
+    const frame = svg.getBoundingClientRect();
+    const scale = frame.width / svg.viewBox.baseVal.width;
+    const texts = [...svg.querySelectorAll(".hh-peak text, .hh-tick text")].map((t) => {
+      const r = t.getBoundingClientRect();
+      return { text: t.textContent, name: t.classList.contains("hh-name"), px: parseFloat(getComputedStyle(t).fontSize) * scale, l: r.left, r: r.right, t: r.top, b: r.bottom };
+    });
+    const doubled = [...document.querySelectorAll(".site-footer a")].filter((a) => getComputedStyle(a, "::before").content !== "none").length;
+    return { shown: shown.length, texts, frame: { l: frame.left, r: frame.right, t: frame.top }, doubled };
+  });
+  if (figure.shown !== 1) fail("/", `幅 ${width}: 稜線の図が ${figure.shown} 枚出ている`);
+  if (figure.doubled > 0) fail("/", `幅 ${width}: フッタの区切りが ${figure.doubled} か所で二重`);
+  labelSeen += figure.texts.length;
+  if (figure.texts.length === 0) fail("/", `幅 ${width}: 図に字が無い`);
+  figure.texts.forEach((a, i) => {
+    const least = a.name ? 11 : 9;
+    if (a.px < least) fail("/", `幅 ${width}: 「${a.text}」の字が ${a.px.toFixed(1)}px`);
+    if (a.l < figure.frame.l - 0.5 || a.r > figure.frame.r + 0.5 || a.t < figure.frame.t - 0.5) fail("/", `幅 ${width}: 「${a.text}」が図の端で切れる`);
+    for (const b of figure.texts.slice(i + 1)) {
+      const across = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+      const down = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+      // 行送りぶんの上下の重なり(字の外の余白)は数えない
+      if (across > 0 && down > (a.b - a.t) * 0.35) fail("/", `幅 ${width}: 「${a.text}」と「${b.text}」が重なる`);
+    }
+  });
+  await view.close();
+}
+
 await browser.close();
 server.close();
 
-console.log(`分類 ${Object.keys(categories).length} 種 / 品 ${totalShown} 件 / ボタン ${buttonCount} 個を操作して検査 / 案内 ${navSeen} 項目の折れと高さを検査`);
+console.log(`分類 ${Object.keys(categories).length} 種 / 品 ${totalShown} 件 / ボタン ${buttonCount} 個を操作して検査 / 案内 ${navSeen} 項目の折れと高さを検査 / 図の字 ${labelSeen} 個の大きさと重なりを検査`);
 for (const [key, count] of Object.entries(categories)) console.log(`  ${key}: ${count} 件`);
 
 if (problems.length > 0) {

@@ -155,6 +155,41 @@ h3 {
   margin: 0 auto;
 }
 
+/* 図は幅ごとに描き分けてあり、1 枚だけを出す(縮めると名札が読めなくなるため) */
+.panorama__inner--mid,
+.panorama__inner--narrow {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  .panorama__inner--wide {
+    display: none;
+  }
+
+  .panorama__inner--mid {
+    display: block;
+  }
+}
+
+@media (max-width: 30rem) {
+  .panorama__inner--mid {
+    display: none;
+  }
+
+  .panorama__inner--narrow {
+    display: block;
+  }
+}
+
+/* 方位の点線が名札の字に重ならないよう、字の周りを地の色で縁取る */
+.hh-name,
+.hh-elev {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
 .hh-panorama {
   width: 100%;
   height: auto;
@@ -560,17 +595,6 @@ th {
   flex-wrap: wrap;
   gap: 0.2rem 0.85rem;
   align-items: center;
-}
-
-/*
-  項目のあいだに区切りを入れる(規約の並びが読み取れるように)。
-  隣接(a + a)で書くと、あいだに著作権表示が入った途端に区切りが一つ消える。
-  「先頭以外のリンクの前」で書けば、何が挟まっても並びは崩れない。
-*/
-.site-footer__inner > a:not(:first-of-type)::before {
-  content: "・";
-  margin-right: 0.85rem;
-  color: var(--line);
 }
 
 /* 著作権表示。MIT License の直後に地の文として続ける */

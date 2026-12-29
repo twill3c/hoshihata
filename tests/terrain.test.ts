@@ -8,7 +8,7 @@
 import { describe, expect, it } from "vitest";
 import { PANORAMA, PEAKS, SKYLINE, VIEWPOINT, type Peak } from "@/data/terrain.generated";
 import { NORMALS_STATION } from "@/data/normals.generated";
-import { estimateLabelWidthPx, peakKey, renderPanoramaSvg, panoramaCaption } from "@/lib/panorama";
+import { PANORAMA_VARIANTS, estimateLabelWidthPx, peakKey, renderPanoramaSvg, panoramaCaption } from "@/lib/panorama";
 
 /** 名札の間に要求する最小の隙間(px)。目で見て離れていること */
 const MIN_LABEL_GAP_PX = 8;
@@ -296,6 +296,25 @@ describe("T-25 稜線同定図の出力", () => {
     expect(renderPanoramaSvg()).toBe(svg);
     expect(svg).not.toContain("NaN");
     expect(svg).not.toContain("undefined");
+  });
+});
+
+describe("T-65 幅ごとの図", () => {
+  it("どの幅の図も、同じ峰と同じ文言を持つ", () => {
+    expect(PANORAMA_VARIANTS.length).toBeGreaterThan(1);
+    for (const variant of PANORAMA_VARIANTS) {
+      const svg = renderPanoramaSvg(variant.options);
+      const marked = [...svg.matchAll(/data-peak="([^"]+)"/g)].map((m) => m[1]);
+      expect(marked.sort()).toEqual(visiblePeaks.map(peakKey).sort());
+      for (const peak of visiblePeaks) expect(svg).toContain(`>${peak.surveyElevationM} m</text>`);
+      expect(svg).not.toMatch(/NaN|undefined/);
+    }
+  });
+
+  it("1 ページに並べても id が重ならない", () => {
+    const ids = PANORAMA_VARIANTS.flatMap((v) => [...renderPanoramaSvg(v.options).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 
