@@ -104,7 +104,7 @@ for (const page of pages) {
 // そのかわり <a href> を野放しにはしない。外部リンクの集合が
 // フッタ規約の 5 項目に一致することを下で別に縛る。
 const ALLOWED_EXTERNAL_LINKS = [
-  "https://opensource.org/licenses/MIT",
+  "https://github.com/twill3c/hoshihata/blob/main/LICENSE",
   "https://github.com/twill3c/hoshihata",
   "https://claude.ai/code/artifact/603d766b-05bc-47ed-b706-eeb64346c142",
   "https://claude.ai/code/artifact/38a59c53-4b96-4c8b-9e50-8100fcc3323c",

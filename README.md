@@ -141,10 +141,12 @@ L4 完了（RV パーク・道のり・お知らせ）。
 L5 完了（OG 画像・JSON-LD・sitemap・フリート共通フッタ）。
 L6・L7 完了（宿題の解消・キャベツとホウレンソウ）。
 L8 完了（**公開**・本番に対する検品・app-menu 掲載）。
+L9 完了（Vercel から Cloudflare への移植）。
 
 ## 公開
 
-- **本番: <https://hoshihata.vercel.app>**
+- **本番: <https://hoshihata.8peaksstudio.com>**（Cloudflare Workers Static Assets）
+- 移植前の公開先: <https://hoshihata.vercel.app>（2026-12-29 に移植）
 - ソース: <https://github.com/twill3c/hoshihata>
 - 歩き方 / 設計図: フッタから開けます
 
@@ -152,6 +154,9 @@ L8 完了（**公開**・本番に対する検品・app-menu 掲載）。
 ローカルの出荷物検査は配信の前までしか見られません。実際、公開してすぐ
 OG 画像が `application/octet-stream` で配信されていることが分かりました
 （`output: "export"` は OG 画像を拡張子の無いファイルとして書き出すため）。
+Cloudflare では `public/_headers` で `image/png` を指定しています。
+
+公開し直すときは `npm run cf:deploy`（ビルド・出荷物検査・配信）、続けて `npm run verify:live`。
 
 ## ライセンス
 

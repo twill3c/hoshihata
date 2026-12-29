@@ -493,8 +493,13 @@ N-03 / N-04 が禁じたいのは**外部から取得される資産**（画像�
 ### 9.5 公開（完了）
 
 1. GitHub — `twill3c/hoshihata`
-2. Vercel — <https://hoshihata.vercel.app>（2026-08-28）
+2. Vercel — <https://hoshihata.vercel.app>（2026-08-28。4 へ移植）
 3. app-menu — 掲載済み（64 件目・ブランドサイトの節）
+4. **Cloudflare Workers Static Assets — <https://hoshihata.8peaksstudio.com>（2026-12-29・L9。現在の本番）**
+
+`wrangler.jsonc` は `out/` の静的なファイルだけを配り、プログラムを動かさない（N-04）。
+公開アドレスは `wrangler.jsonc` と `src/data/site.ts` の二か所にあり、T-60 が一致を照合する。
+無い経路には、書き出した `404.html` を 404 で返す。
 
 L5 では日次デプロイ上限（`api-deployments-free-per-day`・100/日・アカウント全体）に当たり、
 日をまたいで L8 で完了した。**外部資源の制約に依存する工程は、ループの完了条件から外す**
@@ -512,12 +517,14 @@ L5 では日次デプロイ上限（`api-deployments-free-per-day`・100/日・�
 出荷 HTML 検査は PNG のシグネチャまで見ており、**正しく通っていた**。
 壊れていたのは「配信されるときに付くヘッダ」で、ビルド生成物のどこにも書かれていない。
 `vercel.json` で `Content-Type: image/png` を付けて解消した。
+Cloudflare では `public/_headers` が同じ役を持つ（T-61 が経路の過不足を照合する）。
 
 `harness/verify-live.mjs`（`npm run verify:live`）が本番に対して見るもの:
 
 - 主要 10 経路が 200 で、架空明示が入っていて、`<img>` が無い
 - OG 画像 7 枚が **`image/png`** で返り、PNG のシグネチャを持つ
 - `sitemap.xml` / `robots.txt` の `Content-Type`
+- 無い経路が 404 で返る
 - `meta` の `og:image` が指す URL が、実際に画像として取得できる
 - 実ブラウザで CSS が効き、絞り込みが動き、コンソールにエラーが出ない
 

@@ -1,0 +1,12 @@
+{
+  // 公開先は Cloudflare Workers Static Assets。out の静的なファイルだけを配り、プログラムは動かさない
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hoshihata",
+  "compatibility_date": "2026-12-01",
+  // ここを変えるときは src/data/site.ts の origin も変える(T-60 が照合する)
+  "routes": [{ "pattern": "hoshihata.8peaksstudio.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}

@@ -4,7 +4,7 @@ const SITE_REPOSITORY = "https://github.com/twill3c/hoshihata";
 
 export const SITE = {
   /** 本番の URL。sitemap と JSON-LD が使う */
-  origin: "https://hoshihata.vercel.app",
+  origin: "https://hoshihata.8peaksstudio.com",
   repository: SITE_REPOSITORY,
 } as const;
 

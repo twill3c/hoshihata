@@ -179,6 +179,15 @@
 
 判定に `vercel ls` や管理画面を使わない。
 
+## L9 — Cloudflare への移植（`tests/deploy.test.ts`）
+
+| ID | 対象 | 期待値 | 期待値の出所 |
+|---|---|---|---|
+| T-60 | 配信先の設定 | `wrangler.jsonc` の独自ドメインと `SITE.origin` のホスト名が一致／`out/` だけを配りプログラムを持たない／無い経路は 404 ページ | SPEC §9.5・N-04 |
+| T-61 | OG 画像の `Content-Type` | `public/_headers` の経路が `STATIC_ROUTES` と過不足なく一致し、すべて `image/png` | SPEC §9.6。経路はデータから導出 |
+
+`verify:live` には、無い経路が 404 で返ることの確認を足した。
+
 ## 未検証（オラクルが無いもの）
 
 - **ダイコン**（SPEC §5.8）。日数（播種後 50〜60 日）は原典にあるが、

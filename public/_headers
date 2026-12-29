@@ -1,0 +1,15 @@
+# 書き出される OG 画像には拡張子が無いので、画像であることをここで伝える(T-61 が経路と照合する)
+/opengraph-image
+  Content-Type: image/png
+/shop/opengraph-image
+  Content-Type: image/png
+/restaurant/opengraph-image
+  Content-Type: image/png
+/panorama/opengraph-image
+  Content-Type: image/png
+/rv/opengraph-image
+  Content-Type: image/png
+/access/opengraph-image
+  Content-Type: image/png
+/news/opengraph-image
+  Content-Type: image/png

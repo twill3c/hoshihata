@@ -7,11 +7,11 @@
 // OG 画像が Content-Type: application/octet-stream で配信され、
 // 画像として認識されない事故が実際に起きた（loop_008）。
 //
-// 判定は `vercel ls` でなく**本番 URL への実リクエスト**で行う（vercel-deploy-quirks）。
+// 判定は管理画面や CLI の表示でなく**本番 URL への実リクエスト**で行う。
 
 import { chromium } from "playwright";
 
-const ORIGIN = process.argv[2] ?? "https://hoshihata.vercel.app";
+const ORIGIN = process.argv[2] ?? "https://hoshihata.8peaksstudio.com";
 
 const problems = [];
 const fail = (where, message) => problems.push(`${where}: ${message}`);
@@ -35,13 +35,13 @@ const ASSETS = [
 ];
 
 const OG_PATHS = [
-  "/opengraph-image/",
-  "/shop/opengraph-image/",
-  "/restaurant/opengraph-image/",
-  "/panorama/opengraph-image/",
-  "/rv/opengraph-image/",
-  "/access/opengraph-image/",
-  "/news/opengraph-image/",
+  "/opengraph-image",
+  "/shop/opengraph-image",
+  "/restaurant/opengraph-image",
+  "/panorama/opengraph-image",
+  "/rv/opengraph-image",
+  "/access/opengraph-image",
+  "/news/opengraph-image",
 ];
 
 console.log(`検品先: ${ORIGIN}`);
@@ -87,6 +87,14 @@ for (const { path, type } of ASSETS) {
   const got = res.headers.get("content-type") ?? "";
   if (!type.test(got)) fail(path, `Content-Type が ${got}`);
   console.log(`  ${path.padEnd(24)} ${res.status} ${got}`);
+}
+
+// ---- 無い経路は 404 で返り、書き出した 404 ページが出るか
+{
+  const res = await fetch(ORIGIN + "/no-such-page/");
+  const html = await res.text();
+  if (res.status !== 404) fail("/no-such-page/", `HTTP ${res.status}（404 であること）`);
+  if (!html.includes("<html")) fail("/no-such-page/", "404 ページの中身が無い");
 }
 
 // ---- meta の og:image が実際に画像として取れるか

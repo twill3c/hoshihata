@@ -18,7 +18,8 @@
     "verify": "node scripts/verify-output.mjs",
     "shot:site": "node harness/shot-site.mjs",
     "verify:ui": "node harness/verify-ui.mjs",
-    "verify:live": "node harness/verify-live.mjs"
+    "verify:live": "node harness/verify-live.mjs",
+    "cf:deploy": "npm run build && npm run verify && wrangler deploy"
   },
   "devDependencies": {
     "@types/mdx": "^2.0.14",
@@ -27,7 +28,8 @@
     "@types/react-dom": "^19.2.5",
     "playwright": "^1.62.1",
     "typescript": "^5.7.0",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
