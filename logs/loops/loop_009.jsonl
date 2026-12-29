@@ -10,3 +10,6 @@
 {"v": "1.2", "ts": "2026-12-29T10:59:26+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "stage_end", "data": {"stage": 4, "stage_name": "実装", "result": "pass", "note": "wrangler.jsonc・public/_headers・SITE.origin・.gitattributes・cf:deploy"}}
 {"v": "1.2", "ts": "2026-12-29T10:59:26+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "stage_end", "data": {"stage": 5, "stage_name": "検証", "result": "pass", "note": "本番 https://hoshihata.8peaksstudio.com を実リクエストと実ブラウザで検品し違反なし"}}
 {"v": "1.2", "ts": "2026-12-29T10:59:27+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "stage_end", "data": {"stage": 6, "stage_name": "文書同期", "result": "pass", "note": "README・SPEC 9.5/9.6・TEST_SPEC L9 節"}}
+{"v": "1.2", "ts": "2026-12-29T10:59:28+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "commit", "data": {"sha": "dc4abc8", "kind": "feat", "summary": "Cloudflare Workers への移植(L9)"}}
+{"v": "1.2", "ts": "2026-12-29T10:59:28+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "stage_end", "data": {"stage": 7, "stage_name": "完了", "result": "pass", "note": "専用コミット dc4abc8。push はしていない"}}
+{"v": "1.2", "ts": "2026-12-29T10:59:29+09:00", "project": "hoshihata", "loop_id": "loop_009", "event": "loop_end", "data": {"outcome": "success", "failure_count": 2, "summary": "hoshihata.8peaksstudio.com で公開。旧サイト(Vercel)は残してある"}}
