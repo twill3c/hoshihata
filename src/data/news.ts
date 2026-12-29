@@ -19,8 +19,8 @@ export const NEWS: readonly NewsEntry[] = [
   {
     slug: "season-end",
     date: "2026-10-13",
-    title: "高原野菜の棚、今季ぶんを終えました",
-    summary: "次は来年の六月です。冬の車中泊のことも書きました。",
+    title: "レタスの棚、今年の分を終えました",
+    summary: "次は来年の六月です。ほかの野菜と、冬の車中泊のことも。",
   },
   {
     slug: "deck",
@@ -31,7 +31,7 @@ export const NEWS: readonly NewsEntry[] = [
   {
     slug: "lettuce",
     date: "2026-06-11",
-    title: "高原野菜が棚に出はじめました",
+    title: "レタスが棚に出はじめました",
     summary: "いちばん早いのはリーフレタス。結球レタスはあと十日ほど。",
   },
 ];

@@ -35,7 +35,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: "salad-early-cheese",
     name: "早生レタスとフレッシュチーズ",
-    summary: "作期の頭だけ。葉がやわらかいうちに",
+    summary: "出はじめの時期だけ。葉がやわらかいうちに",
     ingredientIds: ["lettuce-heading-early", "fresh-cheese"],
   },
   {

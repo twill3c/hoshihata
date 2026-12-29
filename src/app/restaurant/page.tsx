@@ -39,7 +39,7 @@ export default function RestaurantPage() {
         <h1>食堂</h1>
         <p className="lede">
           ウッドデッキは八ヶ岳に開いています。サラダは、その日に棚へ出た高原野菜に
-          ハムとチーズを合わせて組みます。<strong>品書きは決め打ちではありません。</strong>
+          ハムとチーズを合わせて組みます。<strong>品書きは、日によって変わります。</strong>
           野菜が並ばない季節には、その野菜を使う品が消えます。
         </p>
       </section>

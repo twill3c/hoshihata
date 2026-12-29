@@ -18,7 +18,7 @@ export const STATION = {
 
   /** 架空である旨の明示。フッタ / access / rv / JSON-LD の 4 箇所で使う(F-03) */
   fictionNotice:
-    "この道の駅は実在しません。Web サイト制作のポートフォリオとして制作した架空の施設です。",
+    "この道の駅は実在しません。Web サイト制作の見本として作った架空の施設です。",
 
   /** 気象の基準点 */
   weatherBasis: {

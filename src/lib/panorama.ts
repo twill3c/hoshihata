@@ -179,7 +179,7 @@ export function panoramaCaption(): string {
   const visible = PEAKS.filter((p) => p.visibility === "visible").length;
   const hidden = PEAKS.filter((p) => p.visibility === "hidden").length;
   const unknown = PEAKS.filter((p) => p.visibility === "unknown").length;
-  const tail = unknown > 0 ? `、${unknown} 座は標高データの範囲外で判定していません` : "";
+  const tail = unknown > 0 ? `。残る ${unknown} 座は標高データの範囲の外にあり、見えるかどうかを調べていません` : "";
   return (
     `方位 ${PANORAMA.azimuthFromDeg}°〜${PANORAMA.azimuthToDeg}° に入る ${PEAKS.length} 座のうち、` +
     `${visible} 座が見え、${hidden} 座は手前の尾根に隠れます${tail}。`

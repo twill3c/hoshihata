@@ -163,8 +163,8 @@ export default function RvPage() {
         <div className="fiction" style={{ marginTop: "1.2rem" }}>
           <p style={{ margin: 0 }}>
             {STATION.fictionNotice}
-            この表は稼働の実績ではありません。架空の施設に実績は存在しないので、
-            気温の平年値と高原野菜の作期から組んだ決定論的な見込みです。
+            この表は実際の混み具合ではありません。架空の施設に実績は存在しないので、
+            気温の平年値と高原野菜の採れる時期から計算した見込みです。
             同じ日を何度見ても同じ数字が出ます。
           </p>
         </div>

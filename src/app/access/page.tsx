@@ -105,7 +105,7 @@ export default function AccessPage() {
                 方位 {peak.azimuthDeg.toFixed(0)}°／{(peak.distanceM / 1000).toFixed(1)} km／
                 標高 {peak.surveyElevationM.toLocaleString()} m
               </p>
-              <span className="card__season">仰角 {peak.apparentAngleDeg.toFixed(1)}°</span>
+              <span className="card__season">見上げる角度 {peak.apparentAngleDeg.toFixed(1)}°</span>
             </li>
           ))}
         </ul>

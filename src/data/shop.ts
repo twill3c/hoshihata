@@ -35,7 +35,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "lettuce-heading-early",
     name: "早生の結球レタス",
     category: "vegetable",
-    summary: "作期のいちばん早い玉。六月の下旬から",
+    summary: "いちばん早く採れる玉。六月の下旬から",
     cultivarId: "heading-early",
   },
   {
@@ -49,7 +49,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     id: "lettuce-heading-late",
     name: "晩生の結球レタス",
     category: "vegetable",
-    summary: "作期の終わりを受け持つ。十月まで",
+    summary: "レタスの季節の終わりを受け持つ。十月まで",
     cultivarId: "heading-late",
   },
   {
