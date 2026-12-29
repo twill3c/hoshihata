@@ -7,3 +7,6 @@
 {"v": "1.2", "ts": "2026-12-29T12:33:47+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "test_run", "data": {"command": "vitest run && tsc && build && verify && verify:ui && verify:live", "passed": 185, "failed": 0}}
 {"v": "1.2", "ts": "2026-12-29T12:33:48+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "stage_end", "data": {"stage": 5, "stage_name": "検証", "result": "pass", "note": "公開先でも 6 通りの幅で確かめた"}}
 {"v": "1.2", "ts": "2026-12-29T12:33:48+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "stage_end", "data": {"stage": 6, "stage_name": "文書同期", "result": "pass", "note": "TEST_SPEC に T-64"}}
+{"v": "1.2", "ts": "2026-12-29T12:33:52+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "commit", "data": {"sha": "5e6372b", "kind": "fix", "note": "上の案内の折れ"}}
+{"v": "1.2", "ts": "2026-12-29T12:33:52+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "stage_end", "data": {"stage": 7, "stage_name": "完了", "result": "pass"}}
+{"v": "1.2", "ts": "2026-12-29T12:33:53+09:00", "project": "hoshihata", "loop_id": "loop_012", "event": "loop_end", "data": {"outcome": "success", "failure_count": 1, "summary": "上の案内を 1 項目 1 行にして公開した"}}
